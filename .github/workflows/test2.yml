@@ -95,6 +95,10 @@ jobs:
         if: ${{ env.commit }}
         working-directory: TVBoxOSC
         run: |
+          # 修正依赖（一些依赖已经改了名称）
+          sed -i 's|me\.jessyan:autosize|com.github.JessYanCoding:AndroidAutoSize|g' app/build.gradle
+          sed -i 's|com\.github\.ctiao:DanmakuFlameMaster|com.github.bilibili:DanmakuFlameMaster|g' app/build.gradle
+
           if [[ -n "${{ inputs.packageId }}" ]]; then
               echo "===== 开始替换包名为: ${{ inputs.packageId }} ====="
               sed -i -E "s|(applicationId\s+)([\"'])[^\"']*([\"'])|applicationId \"${{ github.event.inputs.packageId }}\"|" app/build.gradle
