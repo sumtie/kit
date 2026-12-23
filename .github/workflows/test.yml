@@ -68,6 +68,9 @@ jobs:
              sed -i "/android:text=/s#=\"#=\"${{ env.tag }}\\\\n\\\\n#" app/src/main/res/layout/dialog_about.xml
           fi
           
+          # 替换 DetailActivity.java
+          cp -f ${{ github.workspace }}/.github/tvbox/DetailActivity.java app/src/main/java/com/github/tvbox/osc/ui/activity/DetailActivity.java
+
           # 自定义替换applicationId包名，输入不为空就执行替换
           if [[ -n "${{ inputs.packageId }}" ]]; then
               echo "===== 开始替换包名为: ${{ inputs.packageId }} ====="
