@@ -31,7 +31,7 @@ on:
       packageId:
         description: "自定义APK包名(留空使用原包名，示例:app.ok.tv)"
         required: false
-        default: ""
+        default: "app.ok.tv"
       remove_x86:
         description: '是否移除 x86 架构'
         required: false
