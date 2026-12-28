@@ -29,9 +29,9 @@ on:
         type: string
         default: 'release'
       packageId:
-        description: "自定义APK包名(留空使用原包名，示例:app.ok.tv)"
+        description: "自定义APK包名(留空使用原包名，示例:app.fongmi.ok.tv)"
         required: false
-        default: "app.ok.tv"
+        default: "app.fongmi.ok.tv"
       remove_x86:
         description: '是否移除 x86 架构'
         required: false
